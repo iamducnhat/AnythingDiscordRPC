@@ -67,6 +67,47 @@ final class DiscordRPCTests: XCTestCase {
         XCTAssertTrue(server.waitForAcceptedConnections(2, timeout: 3))
     }
 
+    func testChessPackagesSendOnlyTheNameAndOptionalBoardOverIPC() async throws {
+        let server = try DiscordRPCFixtureServer()
+        defer { server.stop() }
+        let client = DiscordRPCClient(socketPaths: [server.socketPath])
+        try await client.connect(applicationID: "345229890980937739")
+
+        let position = "K7/8/8/8/8/8/8/7k"
+        for name in ["Chess.com", "Chess.com - Chrome"] {
+            let file = try XCTUnwrap(Bundle(for: Self.self).url(
+                forResource: name, withExtension: "discordrpc", subdirectory: "Examples"
+            ))
+            let profile = try PresenceConfiguration.load(from: file)
+            for hasPosition in [true, false] {
+                var url = "https://www.chess.com/game/live/123456789?ref=private"
+                if hasPosition { url += "&fen=\(position)+b+-+-+4+25" }
+                let snapshot = LivePresenceSnapshot(values: ["url": url], duration: nil, position: nil, isActive: true)
+                let card = try XCTUnwrap(profile.makeActivity(using: snapshot, safariBoardPosition: { _ in nil }))
+                try await client.setActivity(card)
+                let payload = try XCTUnwrap(server.lastActivityObject)
+                var fields: Set<String> = ["name", "type", "status_display_type"]
+                if hasPosition {
+                    fields.insert("assets")
+                    let assets = try XCTUnwrap(payload["assets"] as? [String: String])
+                    XCTAssertEqual(Set(assets.keys), ["large_image"])
+                    let image = try XCTUnwrap(assets["large_image"].flatMap(URL.init(string:)))
+                    XCTAssertEqual(image.host, "chessvg.com")
+                    XCTAssertEqual(image.path, "/b/\(position).png")
+                    XCTAssertFalse(image.absoluteString.contains("123456789"))
+                    XCTAssertFalse(image.absoluteString.contains("private"))
+                }
+                XCTAssertEqual(Set(payload.keys), fields)
+                XCTAssertEqual(payload["name"] as? String, "Chess.com")
+                XCTAssertEqual(payload["type"] as? Int, 0)
+                XCTAssertEqual(payload["status_display_type"] as? Int, 0)
+            }
+        }
+        try await client.clearActivity()
+        XCTAssertTrue(server.lastActivityWasCleared)
+        await client.disconnect()
+    }
+
     func testActivityTimestampEquivalenceUsesTwoSecondTolerance() {
         let first = DiscordActivity(details: "Song", startTimestamp: 100, endTimestamp: 200)
         let second = DiscordActivity(details: "Song", startTimestamp: 102, endTimestamp: 198)

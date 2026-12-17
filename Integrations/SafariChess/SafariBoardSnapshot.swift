@@ -49,10 +49,14 @@ struct SafariBoardSnapshot: Codable {
         let pieces = Set("PNBRQKpnbrqk".utf8)
         return ranks.allSatisfy { rank in
             var squares = 0
+            var previousWasDigit = false
             for character in rank.utf8 {
                 if (49...56).contains(character) {
+                    guard !previousWasDigit else { return false }
+                    previousWasDigit = true
                     squares += Int(character - 48)
                 } else if pieces.contains(character) {
+                    previousWasDigit = false
                     squares += 1
                 } else {
                     return false

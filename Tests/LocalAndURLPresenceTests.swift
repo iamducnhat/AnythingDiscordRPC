@@ -159,6 +159,74 @@ final class LocalAndURLPresenceTests: XCTestCase {
         }
     }
 
+    func testChessPackagesIgnorePositionsOutsideSupportedPages() throws {
+        let placement = "K7/8/8/8/8/8/8/7k"
+        for name in ["Chess.com", "Chess.com - Chrome"] {
+            let profile = try examplePackage(name)
+            for url in [
+                "https://www.chess.com/news?fen=K",
+                "https://www.chess.com/vi/news?fen=\(placement)",
+                "https://chess.com/?fen=\(placement)",
+                "https://www.chess.com/game/live-news?fen=\(placement)",
+                "https://chess.com:8443/analysis?fen=\(placement)",
+            ] {
+                let snapshot = LivePresenceSnapshot(values: ["url": url], duration: nil, position: nil, isActive: true)
+                let activity = try profile.makeActivity(using: snapshot) { _ in
+                    XCTFail("Should not read the board on \(url)")
+                    return placement
+                }
+                XCTAssertNil(activity, "\(name) accepted \(url)")
+            }
+        }
+    }
+
+    func testCustomChessTemplateWithoutFallbackPathsStillAcceptsAPosition() throws {
+        let route = URLActivityRoute(
+            field: "url", hosts: ["www.chess.com"], defaultDetail: "Study", stripLocalePrefix: false,
+            rules: [], artwork: .init(
+                sourceParameter: "fen", endpoint: "https://images.example.org/{value}.png",
+                targetParameter: nil, allowedCharacters: "Kk12345678/", required: false, firstTokenOnly: true
+            )
+        )
+        let position = "K7/8/8/8/8/8/8/7k"
+        let url = "https://www.chess.com/analysis?fen=\(position)"
+        let snapshot = LivePresenceSnapshot(values: ["url": url], duration: nil, position: nil, isActive: true)
+        let (_, art) = try XCTUnwrap(route.resolve(snapshot))
+        XCTAssertEqual(art?.imageURL, "https://images.example.org/\(position).png")
+    }
+
+    func testChessPackagesKeepTheNameButDropMalformedPositions() throws {
+        for name in ["Chess.com", "Chess.com - Chrome"] {
+            let profile = try examplePackage(name)
+            for fen in ["K", "K7/8/8/8/8/8/7k", "K7/8/8/8/8/8/8/6k", "K7/8/8/8/8/8/8/8k",
+                        "K7/44/8/8/8/8/8/7k", "K7/8/8/8/8/8/8/7k&fen=K"] {
+                let url = "https://chess.com/analysis?fen=\(fen)"
+                let snapshot = LivePresenceSnapshot(values: ["url": url], duration: nil, position: nil, isActive: true)
+                let activity = try XCTUnwrap(profile.makeActivity(using: snapshot, safariBoardPosition: { _ in nil }))
+                XCTAssertEqual(activity.displayName, "Chess.com")
+                XCTAssertNil(activity.largeImageKey, "\(name) used \(fen)")
+            }
+        }
+    }
+
+    func testOnlySafariUsesTheVisibleBoardBeforeTheURLPosition() throws {
+        let visible = "k7/8/8/4P3/8/8/8/7K"
+        let query = "K7/8/8/8/8/8/8/7k"
+        let url = "https://chess.com:443/en/analysis?fen=\(query)%20b%20-%20-%204%2025&ref=private"
+        let snapshot = LivePresenceSnapshot(values: ["url": url], duration: nil, position: nil, isActive: true)
+        for name in ["Chess.com", "Chess.com - Chrome"] {
+            let profile = try examplePackage(name)
+            let activity = try XCTUnwrap(profile.makeActivity(using: snapshot) { _ in
+                XCTAssertEqual(name, "Chess.com")
+                return visible
+            })
+            let position = name == "Chess.com" ? visible : query
+            let image = try XCTUnwrap(activity.largeImageKey.flatMap(URL.init(string:)))
+            XCTAssertEqual(image.path, "/b/\(position).png")
+            XCTAssertFalse(image.absoluteString.contains("private"))
+        }
+    }
+
     func testSafariChessBoardUsesTheCurrentPositionWithoutIncludingThePageURL() throws {
         let profile = try examplePackage("Chess.com")
         let route = try XCTUnwrap(profile.urlRoute)

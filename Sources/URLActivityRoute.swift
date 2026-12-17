@@ -40,17 +40,26 @@ struct URLActivityRoute: Codable, Equatable {
            first.utf8.count == 2, first.utf8.allSatisfy({ (97...122).contains($0) }) {
             path = path.dropFirst()
         }
+        let supportsNameOnly = artwork?.fallbackPaths?.contains { Self.matches($0, in: path) } == true
+        let chessBoard = (host == "www.chess.com" || host == "chess.com")
+            && artwork?.sourceParameter == "fen" && artwork?.firstTokenOnly == true
+        if chessBoard {
+            guard url.port == nil || url.port == 443 else { return nil }
+            // Only the bundled ChessVG routes use the same page list for both
+            // board and name-only activity. Other templates can omit that list.
+            if let artwork, artwork.required == true, artwork.fallbackPaths?.isEmpty == false,
+               URLComponents(string: artwork.endpoint)?.host?.lowercased() == "chessvg.com",
+               !supportsNameOnly { return nil }
+        }
         let detail = rules.first { Self.matches($0.path, in: path) }?.detail ?? defaultDetail
         var values = snapshot.values
         values.removeValue(forKey: field)
         values["activity"] = detail
         let resolvedArtwork = artwork.flatMap { artwork in
             let board = artwork.useSafariBoard == true ? url.url.flatMap(safariBoardPosition) : nil
-            return image(for: artwork, source: url, board: board)
+            return image(for: artwork, source: url, board: board, chessBoard: chessBoard)
         }
-        if artwork?.required == true, resolvedArtwork == nil {
-            guard artwork?.fallbackPaths?.contains(where: { Self.matches($0, in: path) }) == true else { return nil }
-        }
+        if artwork?.required == true, resolvedArtwork == nil, !supportsNameOnly { return nil }
         let safe = LivePresenceSnapshot(
             values: values,
             duration: snapshot.duration,
@@ -66,7 +75,9 @@ struct URLActivityRoute: Codable, Equatable {
         return !segments.isEmpty && path.starts(with: segments)
     }
 
-    private func image(for artwork: Artwork, source: URLComponents, board: String?) -> PresenceArtwork? {
+    private func image(
+        for artwork: Artwork, source: URLComponents, board: String?, chessBoard: Bool
+    ) -> PresenceArtwork? {
         let candidates = source.queryItems?.filter { $0.name == artwork.sourceParameter }
         let queryPosition = candidates?.count == 1 ? candidates?.first?.value : nil
         guard let raw = board ?? queryPosition,
@@ -80,7 +91,8 @@ struct URLActivityRoute: Codable, Equatable {
             ? raw.split(maxSplits: 1, whereSeparator: { $0 == " " || $0 == "+" }).first.map(String.init)
             : raw
         let allowed = Set(artwork.allowedCharacters.utf8)
-        guard let value, value.utf8.allSatisfy(allowed.contains) else { return nil }
+        guard let value, value.utf8.allSatisfy(allowed.contains),
+              !chessBoard || SafariBoardSnapshot.isPiecePlacement(value) else { return nil }
         let normalized = value.replacingOccurrences(of: "+", with: " ")
         if let target = artwork.targetParameter {
             var query = endpoint.queryItems ?? []
