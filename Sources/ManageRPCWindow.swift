@@ -226,10 +226,16 @@ private struct ManageRPCView: View {
             ContentUnavailableView {
                 Label("Import an RPC Package", systemImage: "square.and.arrow.down")
             } description: {
-                Text("Import a .discordrpc file, then turn on sharing when you’re ready.")
+                Text("A .discordrpc file can set the text, images and buttons on your card or follow an app on your Mac. You choose when to share it.")
             } actions: {
-                Button("Import RPC Package…", action: model.actions.onImport)
-                    .buttonStyle(.borderedProminent)
+                VStack(spacing: 10) {
+                    Button("Import RPC Package…", action: model.actions.onImport)
+                        .buttonStyle(.borderedProminent)
+                    if let guide = URL(string: "https://github.com/iamducnhat/AnythingDiscordRPC/tree/main/Examples") {
+                        Link("Make your own package", destination: guide)
+                            .font(.callout)
+                    }
+                }
             }
         } else {
             ContentUnavailableView(

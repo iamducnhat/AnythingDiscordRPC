@@ -8,11 +8,21 @@
 - `details` và `state` là hai dòng nội dung. `activityType` nhận `playing`, `listening`, `watching` hoặc `competing`.
 - `statusDisplay` chọn nội dung dòng trạng thái ngắn bằng `name`, `details` hoặc `state`. Dùng `detailsURL` và `stateURL` để đặt liên kết HTTPS cho các dòng tương ứng.
 - `displayName` đổi tên hiển thị trên Rich Presence. `largeImageURL` và `smallImageURL` nhận URL HTTPS công khai trực tiếp đến ảnh. Nếu bạn đã tải ảnh lên Developer Portal, dùng `largeImageKey` hoặc `smallImageKey` tương ứng. Mỗi ảnh chọn một cách. `largeImageText` và `smallImageText` là chữ khi rê chuột. `buttons` chứa tối đa hai nút, mỗi nút có `label` và URL HTTPS.
-- Mỗi mục `options` có `id`, `title`, `defaultChoice` và `choices`, kèm `help` nếu cần. Mỗi lựa chọn khai báo `id`, `title` và `changes`. Các trường có thể thay đổi gồm `activityType`, `statusDisplay`, `displayName`, `details`, `state`, `includeTrackTimestamps` và `pauseBehavior`. Mỗi trường do một mục tuỳ chọn điều khiển. Xem cấu trúc trong [gói Apple Music](../Examples/Apple%20Music.discordrpc).
+- Mỗi mục `options` có `id`, `title`, `defaultChoice` và `choices`, kèm `help` nếu cần. Mỗi lựa chọn khai báo `id`, `title` và `changes`. Các trường có thể thay đổi gồm `activityType`, `statusDisplay`, `displayName`, `details`, `state`, `includeTrackTimestamps` và `pauseBehavior`. Mỗi trường do một mục tuỳ chọn điều khiển. Xem [Studio Modes](../Examples/Studio-Modes.discordrpc) để thử bốn hoạt động và ba cách hiện trạng thái ngắn.
 
 Với nguồn `automation`, gói khai báo `bundleIdentifier` của ứng dụng và các thuộc tính Apple Events chỉ đọc trong `fields`. Tên trường do gói đặt và dùng trực tiếp trong các mẫu như `{title}`. Gói có thể khai báo một thuộc tính trạng thái cùng `activeValues` và `idleValues`, và các thuộc tính thời lượng và vị trí để dựng tiến độ. `artworkLookup` là phần tùy chọn để tra HTTPS, đối chiếu các trường đã khai báo rồi dùng URL ảnh trong kết quả. Ứng dụng không thực thi mã từ gói.
 
 Mỗi bundle ID có một thư viện riêng tại `~/Library/Application Support/AnythingDiscordRPC/Libraries/<bundle-id>/Profiles.json`. Dữ liệu hoạt động đi trực tiếp đến tiến trình Discord cục bộ qua IPC. Discord quản lý hiển thị, phạm vi chia sẻ và lịch sử hoạt động.
+
+## Tự đặt lựa chọn trong ứng dụng
+
+Trong [Studio Modes](../Examples/Studio-Modes.discordrpc), mỗi mục ở `options` tạo một điều khiển trong **Manage RPC… → Display**. Mục **Scene** thay đổi cả loại hoạt động, tên và nội dung thẻ. Mục **Short status** chỉ đổi dòng dưới tên người dùng. Để sửa lời trên thẻ khi chọn **Preview**, tìm `"id": "screen"` rồi sửa `details` và `state` trong `changes`.
+
+Giữ nguyên `id` nếu muốn dùng lại lựa chọn đã lưu. Mỗi gói có tối đa 16 mục tùy chỉnh, mỗi mục có tối đa 16 lựa chọn. **Export RPC Package…** lưu các lựa chọn hiện tại thành `defaultChoice` và giữ lại cả các phương án khác.
+
+## Cập nhật từ ứng dụng của bạn
+
+Ví dụ, chương trình dựng phim có thể ghi tên cảnh và số khung hình đã xử lý vào `render.json` trong thư mục `~/Library/Application Support/AnythingDiscordRPC/Inputs/`. [Gói mẫu và dữ liệu thử](../Examples/README.md#update-a-card-from-your-own-app) dùng hai trường chữ `shot` và `progress`. Chương trình chỉ cần cập nhật tệp dữ liệu. Sau 90 giây không có bản ghi mới, gói mẫu ngừng hiển thị hoạt động đó.
 
 ## Gói Apple Music
 
@@ -22,27 +32,19 @@ Gói đối chiếu tên bài, nghệ sĩ và album với danh mục Apple. Khi 
 
 Khi danh mục có liên kết bài hát, thẻ có nút **Open in Apple Music**. Discord hiển thị nút Rich Presence cho những người khác xem hồ sơ. [Discord Rich Presence buttons](https://discord.com/developers/discord-social-sdk/development-guides/setting-rich-presence#setting-buttons).
 
-## Gói Chess.com
+## Quyền trình duyệt
 
-Đây là hai ví dụ tùy chọn trong kho mã nguồn. Bạn chỉ cần tải tệp gốc của trình duyệt mình dùng. [Hướng dẫn tiếng Anh](Chess.com.md)
+Hai ví dụ cho [Safari](../Examples/Chess.com.discordrpc) và [Chrome](../Examples/Chess.com%20-%20Chrome.discordrpc) dùng quyền Automation để đọc đường dẫn của tab đang chọn. Trên trang Chess.com mà gói nhận diện được, ứng dụng đọc thế cờ từ tham số `fen` trong đường dẫn. Nếu dùng Safari, bạn có thể cho phép tiện ích đọc bàn cờ đang hiện trên màn hình.
 
-Mở Discord và AnythingDiscordRPC. Chọn **Manage RPC… → Import RPC Package…** rồi nhập tệp của trình duyệt bạn dùng. Chọn **Chess.com** cho [Safari](../Examples/Chess.com.discordrpc) hoặc **Chess.com (Chrome)** cho [Chrome](../Examples/Chess.com%20-%20Chrome.discordrpc), rồi bật **Share on Discord**. Cả hai gói đã có sẵn Application ID. Khi macOS hỏi quyền Automation, cho phép ứng dụng đọc tab đang chọn của trình duyệt.
+Muốn dùng tiện ích, hãy đặt `RPC_BUNDLE_IDENTIFIER` riêng, ký cả hai target bằng cùng một Apple team và cấp cùng [App Group](https://developer.apple.com/documentation/bundleresources/entitlements/com.apple.security.application-groups) khớp với `RPC_APP_GROUP_IDENTIFIER`. Chọn gói Safari trong **Manage RPC…**, mở **Safari Extension Settings…** và cho phép **RPC Board Reader** trên `chess.com`.
 
-Trên Safari, để ảnh cập nhật theo nước đi, hãy đặt `RPC_BUNDLE_IDENTIFIER` riêng, ký ứng dụng và tiện ích bằng cùng một Apple team, rồi cấp cho cả hai [App Group](https://developer.apple.com/documentation/bundleresources/entitlements/com.apple.security.application-groups) khớp với `RPC_APP_GROUP_IDENTIFIER`. Trong **Manage RPC…**, chọn **Chess.com** rồi bấm **Safari Extension Settings…** ở mục **Live board**. Bật **RPC Board Reader** và cho phép đọc `chess.com`. Giữ bàn cờ trong tầm nhìn ở tab đang chọn.
-
-Tiện ích lưu mã băm của đường dẫn, vị trí các quân và thời điểm đọc ở vùng lưu trữ chung trên máy. Ứng dụng chỉ nhận dữ liệu khớp với trang đang mở và còn mới trong vòng 12 giây. Tiện ích bỏ qua tab duyệt riêng tư. Quyền Automation vẫn cho phép ứng dụng đọc đường dẫn của tab, nên hãy tắt chia sẻ nếu bạn muốn giữ kín hoạt động.
-
-Chrome chỉ lấy được thế cờ từ tham số `fen` trong đường dẫn. Safari cũng dùng cách này nếu chưa đọc được bàn cờ. Trên trang chơi, phân tích hoặc giải đố mà gói nhận diện được, dòng **Sharing on Discord · image unavailable** nghĩa là ứng dụng đã gửi tên Chess.com và bỏ ảnh. Nếu thấy **Waiting for source activity**, hãy kiểm tra lại gói trình duyệt và tab đang chọn. Trang chủ và trang tin tức không kích hoạt thẻ.
-
-Đường dẫn ảnh [ChessVG](https://chessvg.com/board-image-api) chứa vị trí các quân để dựng bàn cờ xanh và kem với bộ quân Staunty. Thẻ Discord không chứa đường dẫn trang, mã ván đấu hay các trường còn lại của FEN. AnythingDiscordRPC hoạt động độc lập với Chess.com.
-
-[Tiện ích Safari của Apple](https://developer.apple.com/documentation/safariservices/building-a-safari-app-extension) · [Hướng dẫn tích hợp của Chess.com](https://support.chess.com/en/articles/9650547-what-is-the-pubapi-and-how-do-i-use-it)
+Tiện ích bỏ qua tab riêng tư và chỉ dùng dữ liệu khớp với trang đang mở trong vòng 12 giây. Quyền Automation vẫn cho phép đọc đường dẫn. Hãy tắt chia sẻ khi muốn giữ kín hoạt động. Đường dẫn ảnh [ChessVG](https://chessvg.com/board-image-api) chứa vị trí các quân. Khi chưa có thế cờ, thẻ chỉ hiện tên trang. [Hướng dẫn tích hợp của Chess.com](https://support.chess.com/en/articles/9650547-what-is-the-pubapi-and-how-do-i-use-it).
 
 ## Gói Codex
 
 [Codex.discordrpc](../Examples/Codex.discordrpc) dùng trình đọc Swift tích hợp để phát hiện hoạt động của Codex Desktop và CLI trong thư mục `sessions` của Codex. Discord dùng tên **Codex** cho trạng thái ngắn. Trên thẻ chi tiết, trạng thái như **Thinking** nằm ở dòng trên. Dòng dưới hiện model vừa hoạt động và token của model đó. Khi yên, dòng này luân phiên giữa các model đã dùng, mỗi model sáu giây. Rê chuột lên logo để xem tổng token trong phiên chia sẻ. Đồng hồ bắt đầu từ lần đầu ghi nhận token và tiếp tục chạy khi trạng thái về **Ready**. Nội dung chat, câu lệnh, kết quả tool, tên project và đường dẫn được giữ tại máy. [Tài liệu tích hợp Codex](../Integrations/CodexPresence/README.md), [codex-rpc](https://github.com/SSHdotCodes/codex-rpc).
 
-Bạn có thể bật nhiều gói trong **Manage RPC…** khi chúng có Application ID khác nhau. Nếu hai gói dùng cùng ID, chẳng hạn Chess.com trên Safari và Chrome, app dùng gói vừa bật. Mỗi activity dùng một tiến trình Swift riêng để Discord nhận PID riêng qua IPC. Discord chọn một activity cho dòng trạng thái ngắn dưới tên người dùng. Discord có thể chỉ hiển thị một thẻ **Playing**. Chess.com dùng **Playing**, Apple Music dùng **Listening** và Codex dùng **Watching**. Mở phần **Activity** trong hồ sơ Discord để xem các thẻ cùng lúc.
+Bạn có thể bật nhiều gói trong **Manage RPC…** nếu mỗi gói dùng một Application ID riêng. Khi hai gói trùng ID, ứng dụng dùng gói vừa bật. Discord quyết định số hoạt động hiển thị trên hồ sơ.
 
 ## Gói kiểm thử Apple Music
 

@@ -4,6 +4,43 @@ import XCTest
 final class PresenceProfileTests: XCTestCase {
     private let applicationID = "123456789012345678"
 
+    func testStudioModesChangesTheCardAndShortStatusIndependently() throws {
+        let url = try XCTUnwrap(Bundle(for: Self.self).url(
+            forResource: "Studio-Modes", withExtension: "discordrpc", subdirectory: "Examples"
+        ))
+        let template = try String(contentsOf: url, encoding: .utf8)
+        let json = template.replacingOccurrences(of: "PASTE_YOUR_DISCORD_APPLICATION_ID_HERE", with: applicationID)
+        let profile = try JSONDecoder().decode(PresenceConfiguration.self, from: Data(json.utf8))
+        try profile.validate()
+        var library = ProfileLibrary()
+        library.saveProfile(profile)
+        let scenes = [
+            ("draw", 0, "Studio", "Drawing a village in code", "Adding lights to the windows"),
+            ("screen", 3, "Animation preview", "The last train home", "Loop 03"),
+            ("mix", 2, "Field recordings", "Rain on a tin roof", "Take 04"),
+            ("jam", 5, "Weekend game jam", "A game about getting lost", "Building the first level")
+        ]
+        for (scene, type, title, line1, line2) in scenes {
+            _ = library.setOption("scene", choice: scene, for: profile)
+            for (key, status) in [("name", 0), ("details", 2), ("state", 1)] {
+                _ = library.setOption("short-status", choice: key, for: profile)
+                let active = library.activeConfiguration(for: profile)
+                let card = try XCTUnwrap(active.makeActivity(using: nil))
+                XCTAssertEqual(card.activityType, type)
+                XCTAssertEqual(card.displayName, title)
+                XCTAssertEqual(card.details, line1)
+                XCTAssertEqual(card.state, line2)
+                XCTAssertEqual(card.statusDisplayType, status)
+                let data = try library.exportConfiguration(for: profile).encoded()
+                let copy = try JSONDecoder().decode(PresenceConfiguration.self, from: data)
+                XCTAssertEqual(copy.options.map(\.defaultChoice), [scene, key])
+                XCTAssertEqual(copy.options.map { $0.choices.count }, [4, 3])
+                XCTAssertEqual(try copy.makeActivity(using: nil), card)
+                XCTAssertTrue(library.activeProfiles.isEmpty)
+            }
+        }
+    }
+
     func testFirstLaunchIgnoresEnabledPackagesFromAnOlderBuild() throws {
         let files = FileManager.default
         let root = files.temporaryDirectory.appending(path: UUID().uuidString, directoryHint: .isDirectory)

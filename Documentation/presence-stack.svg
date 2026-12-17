@@ -1,34 +1,50 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 464 436" width="464" height="436" role="img" aria-labelledby="title desc">
-<title id="title">AnythingDiscordRPC on first launch and after setup</title>
-<desc id="desc">The library starts empty. The Studio example appears on Discord only after import and sharing.</desc>
+<svg xmlns="http://www.w3.org/2000/svg" width="460" height="496" viewBox="0 0 460 496" role="img" aria-labelledby="title desc">
+<title id="title">Studio Modes in AnythingDiscordRPC</title>
+<desc id="desc">The Preview scene changes the activity to Watching. Line 1 selects The last train home as the short status while the card keeps Loop 03 as well.</desc>
 <!-- Discord mark from Simple Icons, https://simpleicons.org/icons/discord.svg -->
 <defs>
-<linearGradient id="paper" x2="1" y2="1"><stop stop-color="#202138"/><stop offset=".62" stop-color="#15151c"/><stop offset="1" stop-color="#212744"/></linearGradient>
-<linearGradient id="pane" x1=".25" x2=".78" y2="1"><stop stop-color="#fdfdff"/><stop offset="1" stop-color="#e9e9f4"/></linearGradient>
+  <linearGradient id="sky" x1="0" y1="0" x2=".8" y2="1"><stop stop-color="#151831"/><stop offset=".58" stop-color="#212859"/><stop offset="1" stop-color="#374798"/></linearGradient>
+  <linearGradient id="pane" x1=".1" y1="0" x2=".78" y2="1"><stop stop-color="#fcfcff"/><stop offset="1" stop-color="#e8e8f4"/></linearGradient>
+  <linearGradient id="card" x1=".1" y1="0" x2=".78" y2="1"><stop stop-color="#303038"/><stop offset="1" stop-color="#222228"/></linearGradient>
 </defs>
-<rect width="464" height="436" rx="24" fill="url(#paper)"/>
-<g font-family="Inter, -apple-system, BlinkMacSystemFont, Segoe UI, Arial, sans-serif">
-<g transform="translate(22 22)">
-<rect width="420" height="186" rx="17" fill="url(#pane)"/>
-<g fill="#222337" font-size="15" font-weight="600" text-anchor="middle">
-<circle cx="21" cy="21" r="5.5" fill="#f96761"/><circle cx="40" cy="21" r="5.5" fill="#ffbd44"/><circle cx="59" cy="21" r="5.5" fill="#40bf56"/>
-<text x="210" y="26">RPC Packages</text>
-<path d="M0 41h420" stroke="#d9dbe9"/>
-<g fill="none" stroke="#838797" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
-<path d="M192 73v11q0 4 4 4h28q4 0 4-4V73M210 54v24m-8-8 8 8 8-8"/>
+<rect width="460" height="496" fill="url(#sky)" rx="23"/>
+<g><path d="M13 347h5m-2.5-2.5v5" stroke="#dbd8ff" stroke-opacity=".6" stroke-width="1.3"/><rect x="42" y="244" width="2" height="2" fill="#b0cbff" fill-opacity=".3"/><rect x="411" y="12" width="2" height="2" fill="#b0cbff" fill-opacity=".3"/><rect x="10" y="111" width="2" height="2" fill="#b0cbff" fill-opacity=".3"/><path d="M32 14h5m-2.5-2.5v5" stroke="#dbd8ff" stroke-opacity=".6" stroke-width="1.3"/><rect x="13" y="269" width="2" height="2" fill="#b0cbff" fill-opacity=".3"/><rect x="449" y="363" width="2" height="2" fill="#b0cbff" fill-opacity=".3"/><rect x="186" y="21" width="2" height="2" fill="#b0cbff" fill-opacity=".2"/><rect x="325" y="248" width="2" height="2" fill="#b0cbff" fill-opacity=".1"/><rect x="254" y="245" width="2" height="2" fill="#b0cbff" fill-opacity=".2"/><path d="M305 15h5m-2.5-2.5v5" stroke="#dbd8ff" stroke-opacity=".6" stroke-width="1.3"/><rect x="265" y="9" width="2" height="2" fill="#b0cbff" fill-opacity=".1"/><path d="M392 486h5m-2.5-2.5v5" stroke="#dbd8ff" stroke-opacity=".6" stroke-width="1.3"/><rect x="40" y="21" width="2" height="2" fill="#b0cbff" fill-opacity=".6"/><rect x="130" y="240" width="2" height="2" fill="#b0cbff" fill-opacity=".4"/><rect x="27" y="11" width="2" height="2" fill="#b0cbff" fill-opacity=".5"/><rect x="18" y="262" width="2" height="2" fill="#b0cbff" fill-opacity=".3"/><rect x="35" y="10" width="2" height="2" fill="#b0cbff" fill-opacity=".3"/><rect x="446" y="292" width="2" height="2" fill="#b0cbff" fill-opacity=".2"/><rect x="384" y="479" width="2" height="2" fill="#b0cbff" fill-opacity=".6"/><rect x="438" y="463" width="2" height="2" fill="#b0cbff" fill-opacity=".5"/><rect x="131" y="255" width="2" height="2" fill="#b0cbff" fill-opacity=".7"/><rect x="441" y="264" width="2" height="2" fill="#b0cbff" fill-opacity=".1"/><rect x="7" y="192" width="2" height="2" fill="#b0cbff" fill-opacity=".1"/><path d="M309 253h5m-2.5-2.5v5" stroke="#dbd8ff" stroke-opacity=".6" stroke-width="1.3"/><rect x="170" y="246" width="2" height="2" fill="#b0cbff" fill-opacity=".4"/><rect x="7" y="359" width="2" height="2" fill="#b0cbff" fill-opacity=".3"/><path d="M12 218h5m-2.5-2.5v5" stroke="#dbd8ff" stroke-opacity=".6" stroke-width="1.3"/><rect x="341" y="7" width="2" height="2" fill="#b0cbff" fill-opacity=".6"/><rect x="11" y="136" width="2" height="2" fill="#b0cbff" fill-opacity=".4"/><path d="M7 366h5m-2.5-2.5v5" stroke="#dbd8ff" stroke-opacity=".6" stroke-width="1.3"/></g>
+<path transform="translate(230 248) rotate(90) scale(.58)" d="M-13 0h26m-7-7 7 7-7 7" fill="none" stroke="#fdd882" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<g font-family="Inter, -apple-system, BlinkMacSystemFont, Segoe UI, Arial, sans-serif" font-size="16" fill="#222335">
+  <g transform="translate(23 24)">
+    <rect width="414" height="212" rx="17" fill="url(#pane)" stroke="#ffffff" stroke-opacity=".42" />
+    <circle cx="21" cy="22" r="5.5" fill="#ff615c"/><circle cx="40" cy="22" r="5.5" fill="#ffbd44"/><circle cx="59" cy="22" r="5.5" fill="#40bf56"/>
+    <text x="207" y="27" text-anchor="middle" font-size="15" font-weight="650">Studio Modes</text>
+    <path d="M0 43h414" stroke="#d9dbe9"/>
+    <rect x="16" y="57" width="382" height="42" rx="10" fill="#fff" fill-opacity=".82"/>
+    <text x="30" y="84">Share on Discord</text>
+    <rect x="346" y="67" width="39" height="22" rx="11" fill="#1769df"/>
+    <circle cx="374" cy="78" r="9.2" fill="white"/>
+    <rect x="16" y="109" width="382" height="89" rx="10" fill="#fff" fill-opacity=".82"/>
+    <text x="30" y="137">Scene</text>
+    <text x="350" y="137" fill="#1556b6" text-anchor="end" font-weight="600">Preview</text>
+    <rect x="363" y="121" width="21" height="21" rx="6" fill="#1769df"/>
+    <path d="M370 130l3.5-3.5 3.5 3.5m-7 3 3.5 3.5 3.5-3.5" fill="none" stroke="#fff" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M30 153h354" stroke="#e0e0e8"/>
+    <text x="30" y="181">Short status</text>
+    <rect x="177" y="161" width="208" height="28" rx="7" fill="#e4e4eb"/>
+    <rect x="245" y="162" width="72" height="26" rx="6" fill="#ffffff" stroke="#cdcddc"/>
+    <g font-size="14" text-anchor="middle" font-weight="500">
+      <text x="211" y="180">Title</text><text x="281" y="180" font-weight="650">Line 1</text><text x="351" y="180">Line 2</text>
+    </g>
+  </g>
+  <g transform="translate(23 260)">
+    <rect width="414" height="212" rx="17" fill="url(#card)" stroke="#626487"/>
+    <text x="23" y="35" fill="#eeeeff" font-weight="600">Watching</text>
+    <path fill="#abafff" transform="translate(296 16) scale(.91)" d="M20.317 4.3698a19.7913 19.7913 0 00-4.8851-1.5152.0741.0741 0 00-.0785.0371c-.211.3753-.4447.8648-.6083 1.2495-1.8447-.2762-3.68-.2762-5.4868 0-.1636-.3933-.4058-.8742-.6177-1.2495a.077.077 0 00-.0785-.037 19.7363 19.7363 0 00-4.8852 1.515.0699.0699 0 00-.0321.0277C.5334 9.0458-.319 13.5799.0992 18.0578a.0824.0824 0 00.0312.0561c2.0528 1.5076 4.0413 2.4228 5.9929 3.0294a.0777.0777 0 00.0842-.0276c.4616-.6304.8731-1.2952 1.226-1.9942a.076.076 0 00-.0416-.1057c-.6528-.2476-1.2743-.5495-1.8722-.8923a.077.077 0 01-.0076-.1277c.1258-.0943.2517-.1923.3718-.2914a.0743.0743 0 01.0776-.0105c3.9278 1.7933 8.18 1.7933 12.0614 0a.0739.0739 0 01.0785.0095c.1202.099.246.1981.3728.2924a.077.077 0 01-.0066.1276 12.2986 12.2986 0 01-1.873.8914.0766.0766 0 00-.0407.1067c.3604.698.7719 1.3628 1.225 1.9932a.076.076 0 00.0842.0286c1.961-.6067 3.9495-1.5219 6.0023-3.0294a.077.077 0 00.0313-.0552c.5004-5.177-.8382-9.6739-3.5485-13.6604a.061.061 0 00-.0312-.0286zM8.02 15.3312c-1.1825 0-2.1569-1.0857-2.1569-2.419 0-1.3332.9555-2.4189 2.157-2.4189 1.2108 0 2.1757 1.0952 2.1568 2.419 0 1.3332-.9555 2.4189-2.1569 2.4189zm7.9748 0c-1.1825 0-2.1569-1.0857-2.1569-2.419 0-1.3332.9554-2.4189 2.1569-2.4189 1.2108 0 2.1757 1.0952 2.1568 2.419 0 1.3332-.946 2.4189-2.1568 2.4189Z"/>
+    <text x="327" y="34" fill="#c5c8fc" font-size="16" font-weight="600">Discord</text>
+    <path d="M22 51h370m-370 109h370" stroke="#4a4b55"/>
+    <text x="23" y="85" fill="#fff" font-size="23" font-weight="700">Animation preview</text>
+    <text x="23" y="114" fill="#e8e9f2" font-size="18">The last train home</text>
+    <text x="23" y="140" fill="#e8e9f2" font-size="18">Loop 03</text>
+    <text x="23" y="191" fill="#c7c8d6" font-size="14">Short status</text>
+    <circle cx="152" cy="185.5" r="4.5" fill="#85dea9"/>
+    <text x="167" y="191" fill="#f7f8ff" font-size="16" font-weight="600">The last train home</text>
+  </g>
 </g>
-<text x="210" y="113" font-size="18" font-weight="700">No RPC Packages</text>
-<rect x="111" y="129" width="198" height="36" rx="10" fill="#285cd9"/>
-<text x="210" y="152" fill="#fff">Import RPC Package…</text>
-</g></g>
-<g transform="translate(22 226)">
-<rect width="420" height="186" rx="17" fill="#28292e" stroke="#444651"/>
-<text x="23" y="35" fill="#e0e1e7" font-size="16" font-weight="600">Playing</text>
-<path fill="#abafff" transform="translate(301 16) scale(.91)" d="M20.317 4.3698a19.7913 19.7913 0 00-4.8851-1.5152.0741.0741 0 00-.0785.0371c-.211.3753-.4447.8648-.6083 1.2495-1.8447-.2762-3.68-.2762-5.4868 0-.1636-.3933-.4058-.8742-.6177-1.2495a.077.077 0 00-.0785-.037 19.7363 19.7363 0 00-4.8852 1.515.0699.0699 0 00-.0321.0277C.5334 9.0458-.319 13.5799.0992 18.0578a.0824.0824 0 00.0312.0561c2.0528 1.5076 4.0413 2.4228 5.9929 3.0294a.0777.0777 0 00.0842-.0276c.4616-.6304.8731-1.2952 1.226-1.9942a.076.076 0 00-.0416-.1057c-.6528-.2476-1.2743-.5495-1.8722-.8923a.077.077 0 01-.0076-.1277c.1258-.0943.2517-.1923.3718-.2914a.0743.0743 0 01.0776-.0105c3.9278 1.7933 8.18 1.7933 12.0614 0a.0739.0739 0 01.0785.0095c.1202.099.246.1981.3728.2924a.077.077 0 01-.0066.1276 12.2986 12.2986 0 01-1.873.8914.0766.0766 0 00-.0407.1067c.3604.698.7719 1.3628 1.225 1.9932a.076.076 0 00.0842.0286c1.961-.6067 3.9495-1.5219 6.0023-3.0294a.077.077 0 00.0313-.0552c.5004-5.177-.8382-9.6739-3.5485-13.6604a.061.061 0 00-.0312-.0286zM8.02 15.3312c-1.1825 0-2.1569-1.0857-2.1569-2.419 0-1.3332.9555-2.4189 2.157-2.4189 1.2108 0 2.1757 1.0952 2.1568 2.419 0 1.3332-.9555 2.4189-2.1569 2.4189zm7.9748 0c-1.1825 0-2.1569-1.0857-2.1569-2.419 0-1.3332.9554-2.4189 2.1569-2.4189 1.2108 0 2.1757 1.0952 2.1568 2.419 0 1.3332-.946 2.4189-2.1568 2.4189Z"/>
-<text x="332" y="34" fill="#c5c8fc" font-size="16" font-weight="600">Discord</text>
-<path d="M22 50h376" stroke="#404147"/>
-<text x="23" y="88" fill="#fff" font-size="23" font-weight="700">Studio</text>
-<g fill="#e8e9f2" font-size="18">
-<text x="23" y="120">Drawing a village in code</text>
-<text x="23" y="148">Adding lights to the windows</text>
-</g></g></g></svg>
+</svg>

@@ -1,0 +1,90 @@
+{
+  "version": 2,
+  "name": "Studio Modes",
+  "applicationID": "PASTE_YOUR_DISCORD_APPLICATION_ID_HERE",
+  "source": "static",
+  "activityType": "playing",
+  "statusDisplay": "details",
+  "displayName": "Studio",
+  "details": "Drawing a village in code",
+  "state": "Adding lights to the windows",
+  "options": [
+    {
+      "id": "scene",
+      "title": "Scene",
+      "help": "Choose what appears on your card.",
+      "defaultChoice": "draw",
+      "choices": [
+        {
+          "id": "draw",
+          "title": "Drawing",
+          "changes": {
+            "activityType": "playing",
+            "displayName": "Studio",
+            "details": "Drawing a village in code",
+            "state": "Adding lights to the windows"
+          }
+        },
+        {
+          "id": "screen",
+          "title": "Preview",
+          "changes": {
+            "activityType": "watching",
+            "displayName": "Animation preview",
+            "details": "The last train home",
+            "state": "Loop 03"
+          }
+        },
+        {
+          "id": "mix",
+          "title": "Sound",
+          "changes": {
+            "activityType": "listening",
+            "displayName": "Field recordings",
+            "details": "Rain on a tin roof",
+            "state": "Take 04"
+          }
+        },
+        {
+          "id": "jam",
+          "title": "Game jam",
+          "changes": {
+            "activityType": "competing",
+            "displayName": "Weekend game jam",
+            "details": "A game about getting lost",
+            "state": "Building the first level"
+          }
+        }
+      ]
+    },
+    {
+      "id": "short-status",
+      "title": "Short status",
+      "help": "Pick the text under your name. The full card keeps both lines.",
+      "defaultChoice": "details",
+      "choices": [
+        {
+          "id": "name",
+          "title": "Title",
+          "changes": {
+            "statusDisplay": "name"
+          }
+        },
+        {
+          "id": "details",
+          "title": "Line 1",
+          "changes": {
+            "statusDisplay": "details"
+          }
+        },
+        {
+          "id": "state",
+          "title": "Line 2",
+          "changes": {
+            "statusDisplay": "state"
+          }
+        }
+      ]
+    }
+  ]
+}

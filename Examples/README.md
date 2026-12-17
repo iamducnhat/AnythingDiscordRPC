@@ -2,7 +2,9 @@
 
 [Back to AnythingDiscordRPC](../README.md) · [Định dạng gói bằng tiếng Việt](../Documentation/Notes.vi.md)
 
-AnythingDiscordRPC starts empty. None of these files are installed with the app. Open a file here and download its raw contents to try it.
+The library starts empty. Download the raw file for any example you want to try.
+
+[Write a card](#write-a-card) · [Add your own controls](#choices-in-the-management-window) · [Send updates from your own app](#update-a-card-from-your-own-app)
 
 ## Write a card
 
@@ -38,18 +40,65 @@ Replace the placeholder with the 17 to 20 digits of your ID and leave the quotes
 | Images | Use `largeImageURL` for a public HTTPS image or `largeImageKey` for an uploaded asset. Use `largeImageText` for the tooltip. The same fields are available with the `small` prefix. |
 | `buttons` | Up to two objects with a `label` and an HTTPS `url`. |
 
+## Choices in the management window
+
+[Studio Modes](Studio-Modes.discordrpc) defines two controls in **Manage RPC… → Display**. **Scene** sets the activity type, title and both lines. **Short status** chooses which text appears under your name.
+
+To write your own scene, change the `title` and `changes` in the choice with `"id": "screen"`. For example, replace that choice with this one.
+
+```json
+{
+  "id": "screen",
+  "title": "Render",
+  "changes": {
+    "activityType": "watching",
+    "displayName": "Render queue",
+    "details": "Village at night",
+    "state": "Lighting pass"
+  }
+}
+```
+
+Use `version` 2. An `options` array can hold up to 16 controls, each with 1 to 16 choices. Every control has an `id`, `title`, `defaultChoice` and `choices`. Add `help` if the label needs context. Each choice needs an `id`, `title` and `changes`. Set `defaultChoice` to one of its choice IDs.
+
+Only one control can change a given field. The supported fields are `activityType`, `statusDisplay`, `displayName`, `details`, `state`, `includeTrackTimestamps` and `pauseBehavior`. Edit the file itself to change images, buttons or the data source.
+
+Keep IDs stable to preserve selections when replacing a package. **Export RPC Package…** makes your current choices the defaults and keeps the other choices available.
+
+## Update a card from your own app
+
+A local script can keep your card up to date by writing a small JSON file. For example, save this package as `Render.discordrpc`, set your Application ID and import it once.
+
+```json
+{
+  "version": 1,
+  "name": "Render",
+  "applicationID": "PASTE_YOUR_DISCORD_APPLICATION_ID_HERE",
+  "source": "localState",
+  "activityType": "watching",
+  "displayName": "Render queue",
+  "details": "{shot}",
+  "state": "{progress}",
+  "localState": {
+    "file": "render.json",
+    "fields": ["shot", "progress"],
+    "maximumAgeSeconds": 90
+  }
+}
+```
+
+Create `~/Library/Application Support/AnythingDiscordRPC/Inputs/` if needed. Have your script write the following to `render.json` in that folder. Only put information you want to share in the fields you select.
+
+```json
+{ "shot": "Village at night", "progress": "Frame 36 of 120" }
+```
+
+Turn on sharing for **Render**. Each field must be a string. Update the file as the render progresses. If the file is missing or more than 90 seconds old, this package stops showing the activity. You can set `maximumAgeSeconds` between 10 and 300.
+
 ## Packages that follow an app
 
 - [Codex](Codex.discordrpc) uses the [built-in session reader](../Integrations/CodexPresence/README.md). No hook is needed for this package.
-- [Chess.com](../Documentation/Chess.com.md) checks the selected tab. Safari can follow the visible board with **RPC Board Reader**. Chrome relies on the `fen` query parameter. Both packages put the piece placement in a ChessVG image URL and can show the name alone when the position is missing.
+- The [browser examples](../Documentation/Notes.md#browser-permissions) read the selected tab on Chess.com. Safari can follow the visible board with **RPC Board Reader**. Chrome relies on the `fen` query parameter. Both packages put the piece placement in a ChessVG image URL and can show the name alone when the position is missing.
 - [Apple Music](Apple%20Music.discordrpc) declares read-only properties by Apple Event code and uses field names such as `{title}` and `{artist}` in the card. Its lookup uses Apple’s catalog to match artwork and links. `includeTrackTimestamps` controls progress. `pauseBehavior` accepts `clear` or `showPaused`.
 
 Review HTTPS destinations as well as field names before using a package. A template can send values from an app to Discord or include them in a lookup. Turn off sharing before replacing an active package if you want to review it first.
-
-## Choices in the management window
-
-[Apple Music](Apple%20Music.discordrpc) is a version 2 example. **Show in Discord status** changes the short status between **Song title** and **Artist name**. The full card keeps both lines.
-
-Each item in `options` has an `id`, `title`, `defaultChoice` and `choices`, plus optional `help`. A choice has an `id`, `title` and `changes`. One option can control each of `activityType`, `statusDisplay`, `displayName`, `details`, `state`, `includeTrackTimestamps` and `pauseBehavior`.
-
-Keep IDs stable when revising a package. Replacing it retains choices the new definition still supports. **Export RPC Package…** saves a copy with the current choices as defaults.

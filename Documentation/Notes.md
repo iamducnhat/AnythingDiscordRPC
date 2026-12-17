@@ -2,25 +2,23 @@
 
 [AnythingDiscordRPC](../README.md) · [Package format](../Examples/README.md) · [Tiếng Việt](Notes.vi.md)
 
-## Chess.com
-
-[Safari](../Examples/Chess.com.discordrpc) and [Chrome](../Examples/Chess.com%20-%20Chrome.discordrpc) use Apple Events to read the selected tab’s URL in the first browser window. The packages look for HTTPS pages on `chess.com` or `www.chess.com`. Each package lists supported paths under `urlRoute.artwork.fallbackPaths`. The reader ignores a two-letter language prefix and matches whole path segments, so `/vi/game/live/123` qualifies and `/game/live-news` does not.
-
-For Safari, [RPC Board Reader](../Integrations/SafariChess/Resources/Board.js) looks for the largest visible board in the main document. It skips moves in progress, then reports changes and refreshes a visible position about every four seconds. The [native handler](../Integrations/SafariChess/SafariExtensionHandler.swift) checks the active page and excludes private tabs. The app reads a matching [snapshot](../Integrations/SafariChess/SafariBoardSnapshot.swift) for up to 12 seconds.
-
-The visible board takes priority. If the reader has no current position, the app looks for a single `fen` query parameter. Chrome uses this URL method exclusively. The app checks that the piece placement has eight rows of eight squares each. It does not try to decide whether the position is legal.
-
-The [ChessVG image URL](https://chessvg.com/board-image-api) includes the piece placement and requests Staunty pieces on a green and cream board. The Discord activity omits the page URL, game ID and remaining FEN fields. On a recognized page without a position, the app sends the name alone.
-
-[Set up Chess.com](Chess.com.md) · [Safari App Extensions](https://developer.apple.com/documentation/safariservices/building-a-safari-app-extension) · [Chess.com integration guidance](https://support.chess.com/en/articles/9650547-what-is-the-pubapi-and-how-do-i-use-it)
-
-## Other sources
+## Local sessions and music
 
 [Codex](../Integrations/CodexPresence/README.md) follows the most recently active local session. The top line shows activity such as **Thinking**. Below it, the card shows the model and token count. After six quiet seconds, it cycles through the models used while sharing. Hover over the image for the total. The timer starts when the reader first counts tokens and keeps running while the card says **Ready**. The built-in reader draws on [codex-rpc](https://github.com/SSHdotCodes/codex-rpc).
 
 [Apple Music](../Examples/Apple%20Music.discordrpc) looks up the track, artist and album in [Apple’s catalog](https://developer.apple.com/library/archive/documentation/AudioVideo/Conceptual/iTuneSearchAPI/UnderstandingSearchResults.html). It prefers a 1024 × 1024 cover and falls back to the original size. Track information and progress can appear while the lookup runs. Where Apple supplies the links, the cover opens the album or single, the song opens the track and the artist’s name opens their page. Other viewers can also see an [Open in Apple Music button](https://discord.com/developers/discord-social-sdk/development-guides/setting-rich-presence#setting-buttons). Pausing or stopping playback clears the card by default.
 
 The Music example uses the public application ID in [NextFire’s project](https://github.com/NextFire/apple-music-discord-rpc/blob/main/music-rpc.ts). The [test fixture](../Tests/Fixtures/Apple%20Music.discordrpc) uses the ID from [Discord’s sample](https://github.com/discord/discord-rpc/blob/master/examples/send-presence/send-presence.c). It exercises the same importer with `{title}`, `{artist}`, `{album}` and `{status}`. See the [package format](../Examples/README.md) for pause settings and timestamps.
+
+## Browser permissions
+
+The optional [Safari](../Examples/Chess.com.discordrpc) and [Chrome](../Examples/Chess.com%20-%20Chrome.discordrpc) examples read the selected tab’s URL through Automation. They recognize the Chess.com paths listed under `urlRoute.artwork.fallbackPaths`. Chrome can use a position from a `fen` query parameter. Safari checks for a recent [board snapshot](../Integrations/SafariChess/SafariBoardSnapshot.swift) first.
+
+To use the [Safari reader](../Integrations/SafariChess/Resources/Board.js), set a unique `RPC_BUNDLE_IDENTIFIER`. Sign both targets with the same Apple team and give them the same [App Group](https://developer.apple.com/documentation/bundleresources/entitlements/com.apple.security.application-groups) matching `RPC_APP_GROUP_IDENTIFIER`. In **Manage RPC…**, select the Safari package, open **Safari Extension Settings…** and allow **RPC Board Reader** on `chess.com`.
+
+The extension skips private tabs and saves a URL hash, a piece placement and a timestamp in the App Group. A snapshot expires after 12 seconds. Automation can still read the selected URL. Turn sharing off before browsing if you want to keep an activity private.
+
+The [ChessVG image URL](https://chessvg.com/board-image-api) reveals the piece placement. The activity omits the game ID, page URL and other FEN fields. On a recognized page without a usable position, the card shows the name alone. See [Chess.com’s integration guidance](https://support.chess.com/en/articles/9650547-what-is-the-pubapi-and-how-do-i-use-it).
 
 ## From a package to a Discord card
 

@@ -45,7 +45,7 @@ struct URLActivityRoute: Codable, Equatable {
             && artwork?.sourceParameter == "fen" && artwork?.firstTokenOnly == true
         if chessBoard {
             guard url.port == nil || url.port == 443 else { return nil }
-            // Only the bundled ChessVG routes use the same page list for both
+            // Only the optional ChessVG examples use the same page list for both
             // board and name-only activity. Other templates can omit that list.
             if let artwork, artwork.required == true, artwork.fallbackPaths?.isEmpty == false,
                URLComponents(string: artwork.endpoint)?.host?.lowercased() == "chessvg.com",
