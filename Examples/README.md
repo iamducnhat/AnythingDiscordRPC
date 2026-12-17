@@ -2,7 +2,11 @@
 
 [Back to AnythingDiscordRPC](../README.md) · [Định dạng gói bằng tiếng Việt](../Documentation/Notes.vi.md)
 
-A `.discordrpc` file is a UTF-8 JSON document. Pick [Studio](Studio.discordrpc) or [Chess](Chess.discordrpc) for a plain two-line card. [Example](Example.discordrpc) adds a display name and an image. Open the raw file in a text editor and use your own **Application ID** from the [Discord Developer Portal](https://discord.com/developers/applications).
+To share a game, use [Chess.com for Safari](Chess.com.discordrpc) or [Chess.com for Chrome](Chess.com%20-%20Chrome.discordrpc). Both files include an application ID. The [setup guide](../Documentation/Chess.com.md) covers the board image and browser permissions.
+
+## Write a card
+
+A `.discordrpc` file is a UTF-8 JSON document. [Studio](Studio.discordrpc) and [Chess](Chess.discordrpc) show fixed text. [Example](Example.discordrpc) adds a display name and an image. Open the raw file in a text editor and use your **Application ID** from the [Discord Developer Portal](https://discord.com/developers/applications).
 
 ```json
 {
@@ -17,7 +21,7 @@ A `.discordrpc` file is a UTF-8 JSON document. Pick [Studio](Studio.discordrpc) 
 }
 ```
 
-The placeholder is deliberately invalid. Replace it with 17–20 digits and leave the quotes in place. No bot token or client secret is needed. Double-click the file in Finder or use **Manage RPC… → Import RPC Package…**. The import dialog also reads legacy `.json` profiles.
+Replace the placeholder with the 17 to 20 digits of your ID and leave the quotes in place. No bot token or client secret is needed. Double-click the file in Finder or use **Manage RPC… → Import RPC Package…**. The import dialog also reads legacy `.json` profiles.
 
 ## Card fields
 
@@ -37,10 +41,10 @@ The placeholder is deliberately invalid. Replace it with 17–20 digits and leav
 ## Packages that follow an app
 
 - [Codex](Codex.discordrpc) uses the [built-in session reader](../Integrations/CodexPresence/README.md). No hook is needed for this package.
-- [Chess.com for Safari](Chess.com.discordrpc) and [Chess.com for Chrome](Chess.com%20-%20Chrome.discordrpc) read the selected tab using Automation. Recognized pages can show the name alone. The board image uses piece placement from the `fen` query parameter or the Safari extension and includes that placement in a ChessVG URL. The two browser packages use the same application ID.
+- [Chess.com](../Documentation/Chess.com.md) checks the selected tab. Safari can follow the visible board with **RPC Board Reader**. Chrome relies on the `fen` query parameter. Both packages put the piece placement in a ChessVG image URL and can show the name alone when the position is missing.
 - [Apple Music](Apple%20Music.discordrpc) declares read-only properties by Apple Event code and uses field names such as `{title}` and `{artist}` in the card. Its lookup uses Apple’s catalog to match artwork and links. `includeTrackTimestamps` controls progress. `pauseBehavior` accepts `clear` or `showPaused`.
 
-Review HTTPS destinations as well as field names before using a package. A template can send values from an app to Discord or include them in a lookup. If you want to examine a replacement before it goes live, turn off sharing for that package before replacing it.
+Review HTTPS destinations as well as field names before using a package. A template can send values from an app to Discord or include them in a lookup. Turn off sharing before replacing an active package if you want to review it first.
 
 ## Choices in the management window
 

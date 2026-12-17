@@ -1,6 +1,6 @@
 # Định dạng gói và ghi chú kỹ thuật
 
-[AnythingDiscordRPC](../README.vi.md) · [English package guide](../Examples/README.md)
+[AnythingDiscordRPC](../README.vi.md) · [English technical notes](Notes.md) · [Hướng dẫn gói bằng tiếng Anh](../Examples/README.md)
 
 ## Định dạng gói
 
@@ -24,11 +24,19 @@ Khi danh mục có liên kết bài hát, thẻ có nút **Open in Apple Music**
 
 ## Gói Chess.com
 
-[Chess.com.discordrpc](../Examples/Chess.com.discordrpc) dùng tab đang chọn trong Safari. [Bản Chrome](../Examples/Chess.com%20-%20Chrome.discordrpc) dùng tab đang chọn của Chrome. App đối chiếu tên miền với `chess.com`. Quyền Automation được macOS hỏi khi app đọc trình duyệt lần đầu. Gói giữ URL cụ thể và ID ván cờ tại máy.
+[Tải cho Safari](https://github.com/iamducnhat/AnythingDiscordRPC/releases/download/chess-com-v1.0.0/Chess.com-Safari.discordrpc) · [Tải cho Chrome](https://github.com/iamducnhat/AnythingDiscordRPC/releases/download/chess-com-v1.0.0/Chess.com-Chrome.discordrpc) · [English setup guide](Chess.com.md)
 
-Để ảnh theo bàn cờ đang mở, vào **Manage RPC… → Chess.com → Safari Extension Settings…**, bật **RPC Board Reader** và cho phép trên `chess.com`. Tiện ích chỉ đọc bố trí quân trên bàn đang hiển thị ở tab Chess.com đang chọn. Tiện ích chuyển dữ liệu về app qua vùng lưu trữ cục bộ và không hoạt động trong tab Private Browsing. [Hướng dẫn của Apple về Safari App Extensions](https://developer.apple.com/documentation/safariservices/building-a-safari-app-extension).
+Mở Discord và AnythingDiscordRPC. Chọn **Manage RPC… → Import RPC Package…** rồi nhập tệp của trình duyệt bạn dùng. Chọn **Chess.com** cho [Safari](../Examples/Chess.com.discordrpc) hoặc **Chess.com (Chrome)** cho [Chrome](../Examples/Chess.com%20-%20Chrome.discordrpc), rồi bật **Share on Discord**. Cả hai gói đã có sẵn Application ID. Khi macOS hỏi quyền Automation, cho phép ứng dụng đọc tab đang chọn của trình duyệt.
 
-App gửi bố trí quân đến ChessVG để tạo ảnh bàn cờ xanh–kem với bộ quân Staunty. Nếu chưa có dữ liệu từ tiện ích, app có thể dùng FEN trong URL. Các trang chơi hoặc phân tích đã nhận diện vẫn hiện tên **Chess.com** trong lúc chưa có ảnh. Cửa sổ quản lý báo tình trạng này. Tab thông thường như trang chủ hoặc tin tức không kích hoạt RPC. AnythingDiscordRPC hoạt động độc lập với Chess.com. [ChessVG Board Image API](https://chessvg.com/board-image-api), [Hướng dẫn tích hợp của Chess.com](https://support.chess.com/en/articles/9650547-what-is-the-pubapi-and-how-do-i-use-it).
+Trên Safari, để ảnh cập nhật theo nước đi, hãy [ký ứng dụng và tiện ích](../README.vi.md#dựng-ứng-dụng) bằng cùng một Apple team và dùng chung App Group. Trong **Manage RPC…**, chọn **Chess.com** rồi bấm **Safari Extension Settings…** ở mục **Live board**. Bật **RPC Board Reader** và cho phép đọc `chess.com`. Giữ bàn cờ trong tầm nhìn ở tab đang chọn.
+
+Tiện ích lưu mã băm của đường dẫn, vị trí các quân và thời điểm đọc ở vùng lưu trữ chung trên máy. Ứng dụng chỉ nhận dữ liệu khớp với trang đang mở và còn mới trong vòng 12 giây. Tiện ích bỏ qua tab duyệt riêng tư. Quyền Automation vẫn cho phép ứng dụng đọc đường dẫn của tab, nên hãy tắt chia sẻ nếu bạn muốn giữ kín hoạt động.
+
+Chrome chỉ lấy được thế cờ từ tham số `fen` trong đường dẫn. Safari cũng dùng cách này nếu chưa đọc được bàn cờ. Trên trang chơi, phân tích hoặc giải đố mà gói nhận diện được, dòng **Sharing on Discord · image unavailable** nghĩa là ứng dụng đã gửi tên Chess.com và bỏ ảnh. Nếu thấy **Waiting for source activity**, hãy kiểm tra lại gói trình duyệt và tab đang chọn. Trang chủ và trang tin tức không kích hoạt thẻ.
+
+Đường dẫn ảnh [ChessVG](https://chessvg.com/board-image-api) chứa vị trí các quân để dựng bàn cờ xanh và kem với bộ quân Staunty. Thẻ Discord không chứa đường dẫn trang, mã ván đấu hay các trường còn lại của FEN. AnythingDiscordRPC hoạt động độc lập với Chess.com.
+
+[Tiện ích Safari của Apple](https://developer.apple.com/documentation/safariservices/building-a-safari-app-extension) · [Hướng dẫn tích hợp của Chess.com](https://support.chess.com/en/articles/9650547-what-is-the-pubapi-and-how-do-i-use-it)
 
 ## Gói Codex
 
