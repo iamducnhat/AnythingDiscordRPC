@@ -1,0 +1,13 @@
+{
+  "version": 1,
+  "name": "Working on a project",
+  "applicationID": "PASTE_YOUR_DISCORD_APPLICATION_ID_HERE",
+  "source": "static",
+  "activityType": "playing",
+  "statusDisplay": "name",
+  "details": "Building something",
+  "state": "In focus mode",
+  "displayName": "My Creative Studio",
+  "largeImageURL": "https://cdn.discordapp.com/embed/avatars/1.png",
+  "largeImageText": "Studio"
+}

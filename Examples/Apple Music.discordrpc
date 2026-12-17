@@ -1,0 +1,96 @@
+{
+  "version": 2,
+  "name": "Apple Music",
+  "applicationID": "773825528921849856",
+  "source": "automation",
+  "activityType": "listening",
+  "statusDisplay": "details",
+  "displayName": "Apple Music",
+  "details": "{title}",
+  "state": "{artist}",
+  "largeImageText": "{album}",
+  "includeTrackTimestamps": true,
+  "pauseBehavior": "clear",
+  "options": [
+    {
+      "id": "compact-status",
+      "title": "Show in Discord status",
+      "help": "Changes the short status under your Discord name. The full activity card shows both.",
+      "defaultChoice": "song",
+      "choices": [
+        {
+          "id": "song",
+          "title": "Song title",
+          "changes": { "statusDisplay": "details" }
+        },
+        {
+          "id": "artist",
+          "title": "Artist name",
+          "changes": { "statusDisplay": "state" }
+        }
+      ]
+    }
+  ],
+  "automation": {
+    "bundleIdentifier": "com.apple.Music",
+    "fieldContainer": "pTrk",
+    "fields": {
+      "title": {
+        "code": "pnam"
+      },
+      "artist": {
+        "code": "pArt"
+      },
+      "album": {
+        "code": "pAlb"
+      }
+    },
+    "state": {
+      "property": {
+        "code": "pPlS",
+        "context": "application"
+      },
+      "activeValues": [
+        "kPSP",
+        "kPSF",
+        "kPSR"
+      ],
+      "idleValues": [
+        "kPSS"
+      ]
+    },
+    "duration": {
+      "code": "pDur"
+    },
+    "position": {
+      "code": "pPos",
+      "context": "application"
+    }
+  },
+  "artworkLookup": {
+    "endpoint": "https://itunes.apple.com/search",
+    "parameters": {
+      "term": "{title} {artist}",
+      "country": "{region}",
+      "media": "music",
+      "entity": "song",
+      "limit": "30"
+    },
+    "resultsKey": "results",
+    "matches": {
+      "trackName": "title",
+      "artistName": "artist",
+      "collectionName": "album"
+    },
+    "imageKey": "artworkUrl100",
+    "imageSize": 1024,
+    "linkKey": "trackViewUrl",
+    "artistLinkKey": "artistViewUrl",
+    "artworkLinkKey": "collectionViewUrl",
+    "imageHostSuffix": "mzstatic.com",
+    "linkHostSuffix": "apple.com",
+    "artistLinkHostSuffix": "apple.com",
+    "artworkLinkHostSuffix": "apple.com",
+    "buttonLabel": "Open in Apple Music"
+  }
+}

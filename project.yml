@@ -1,0 +1,139 @@
+name: AnythingDiscordRPC
+configs:
+  Debug: debug
+  Release: release
+  Testing: debug
+options:
+  deploymentTarget:
+    macOS: "14.0"
+settings:
+  configs:
+    Testing:
+      SWIFT_ACTIVE_COMPILATION_CONDITIONS: "DEBUG RPC_TEST_HOST"
+      ENABLE_TESTABILITY: YES
+  base:
+    SWIFT_VERSION: "5.0"
+    MACOSX_DEPLOYMENT_TARGET: "14.0"
+    RPC_BUNDLE_IDENTIFIER: com.example.AnythingDiscordRPC
+    RPC_APP_GROUP_IDENTIFIER: $(TeamIdentifierPrefix)$(RPC_BUNDLE_IDENTIFIER)
+targets:
+  AnythingDiscordRPC:
+    type: application
+    platform: macOS
+    sources:
+      - Sources
+      - Integrations/CodexPresence/CodexRolloutPresence.swift
+      - Integrations/SafariChess/SafariBoardSnapshot.swift
+      - path: Resources/AppIcon.icon
+        buildPhase: resources
+    info:
+      path: Resources/Info.plist
+      properties:
+        RPCAppGroupIdentifier: $(RPC_APP_GROUP_IDENTIFIER)
+        RPCExtensionIdentifier: $(RPC_BUNDLE_IDENTIFIER).SafariChess
+        CFBundleDisplayName: AnythingDiscordRPC
+        CFBundleShortVersionString: "1.15"
+        CFBundleVersion: "16"
+        LSUIElement: true
+        LSApplicationCategoryType: public.app-category.utilities
+        CFBundleDocumentTypes:
+          - CFBundleTypeName: Discord RPC Package
+            CFBundleTypeRole: Viewer
+            LSHandlerRank: Owner
+            LSItemContentTypes:
+              - $(RPC_BUNDLE_IDENTIFIER).package
+        UTExportedTypeDeclarations:
+          - UTTypeIdentifier: $(RPC_BUNDLE_IDENTIFIER).package
+            UTTypeDescription: Discord RPC Package
+            UTTypeConformsTo:
+              - public.json
+              - public.content
+            UTTypeTagSpecification:
+              public.filename-extension:
+                - discordrpc
+        NSAppleEventsUsageDescription: AnythingDiscordRPC reads activity from the application named in your RPC package when you enable sharing.
+    entitlements:
+      path: Resources/AnythingDiscordRPC.entitlements
+      properties:
+        com.apple.security.automation.apple-events: true
+        com.apple.security.application-groups:
+          - "$(RPC_APP_GROUP_IDENTIFIER)"
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: $(RPC_BUNDLE_IDENTIFIER)
+        CODE_SIGN_IDENTITY: "-"
+        ENABLE_HARDENED_RUNTIME: YES
+        ENABLE_APP_SANDBOX: NO
+        ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon
+        SWIFT_STRICT_CONCURRENCY: complete
+    dependencies:
+      - target: SafariChessExtension
+        embed: true
+  SafariChessExtension:
+    type: app-extension
+    platform: macOS
+    sources:
+      - Integrations/SafariChess/SafariExtensionHandler.swift
+      - Integrations/SafariChess/SafariBoardSnapshot.swift
+      - path: Integrations/SafariChess/Resources/Board.js
+        buildPhase: resources
+    info:
+      path: Integrations/SafariChess/Info.plist
+      properties:
+        RPCAppGroupIdentifier: $(RPC_APP_GROUP_IDENTIFIER)
+        CFBundleDisplayName: RPC Board Reader
+        CFBundleShortVersionString: "1.15"
+        CFBundleVersion: "16"
+        NSHumanReadableDescription: Reads the visible Chess.com board position for AnythingDiscordRPC.
+        NSExtension:
+          NSExtensionPointIdentifier: com.apple.Safari.extension
+          NSExtensionPrincipalClass: $(PRODUCT_MODULE_NAME).SafariExtensionHandler
+          SFSafariContentScript:
+            - Script: Board.js
+              Allowed URL Patterns:
+                - https://chess.com/*
+                - https://www.chess.com/*
+          SFSafariWebsiteAccess:
+            Level: Some
+            Allowed Domains:
+              - chess.com
+              - www.chess.com
+    entitlements:
+      path: Integrations/SafariChess/SafariChess.entitlements
+      properties:
+        com.apple.security.application-groups:
+          - "$(RPC_APP_GROUP_IDENTIFIER)"
+        com.apple.security.app-sandbox: true
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: $(RPC_BUNDLE_IDENTIFIER).SafariChess
+        CODE_SIGN_IDENTITY: "-"
+        APPLICATION_EXTENSION_API_ONLY: YES
+        ENABLE_APP_SANDBOX: YES
+        ENABLE_HARDENED_RUNTIME: YES
+        SWIFT_STRICT_CONCURRENCY: complete
+    dependencies:
+      - sdk: SafariServices.framework
+  AnythingDiscordRPCTests:
+    type: bundle.unit-test
+    platform: macOS
+    sources:
+      - Tests
+      - path: Examples
+        type: folder
+        buildPhase: resources
+    dependencies:
+      - target: AnythingDiscordRPC
+    settings:
+      base:
+        GENERATE_INFOPLIST_FILE: YES
+        PRODUCT_BUNDLE_IDENTIFIER: $(RPC_BUNDLE_IDENTIFIER).Tests
+        CODE_SIGN_IDENTITY: "-"
+schemes:
+  AnythingDiscordRPC:
+    build:
+      targets:
+        AnythingDiscordRPC: all
+    test:
+      config: Testing
+      targets: [AnythingDiscordRPCTests]

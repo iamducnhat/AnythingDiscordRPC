@@ -1,0 +1,15 @@
+.DS_Store
+.build/
+DerivedData/
+dist/
+xcuserdata/
+*.xcuserstate
+
+# Local Python tests and signing files
+__pycache__/
+*.py[cod]
+*.p12
+*.p8
+*.mobileprovision
+*.provisionprofile
+.env

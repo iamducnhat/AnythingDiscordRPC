@@ -1,0 +1,54 @@
+{
+  "version": 2,
+  "name": "Chess.com (Chrome)",
+  "applicationID": "699204548664885279",
+  "source": "automation",
+  "activityType": "playing",
+  "statusDisplay": "name",
+  "displayName": "Chess.com",
+  "automation": {
+    "bundleIdentifier": "com.google.Chrome",
+    "containerPath": [
+      {
+        "classCode": "cwin",
+        "index": 1
+      },
+      {
+        "property": "acTa"
+      }
+    ],
+    "fields": {
+      "url": {
+        "code": "URL "
+      }
+    }
+  },
+  "urlRoute": {
+    "field": "url",
+    "hosts": [
+      "www.chess.com",
+      "chess.com"
+    ],
+    "defaultDetail": "Chess.com",
+    "rules": [],
+    "artwork": {
+      "sourceParameter": "fen",
+      "endpoint": "https://chessvg.com/b/{value}.png?theme=green&pieces=staunty&coords=0&size=720&light=eeeed2&dark=769656&frame=0&padding=0&radius=0",
+      "allowedCharacters": "prnbqkPRNBQK12345678/",
+      "firstTokenOnly": true,
+      "required": true,
+      "fallbackPaths": [
+        "/game/live",
+        "/live/game",
+        "/game/daily",
+        "/play/online",
+        "/play/computer",
+        "/play/coach",
+        "/analysis",
+        "/puzzles/rated",
+        "/puzzles/problem"
+      ]
+    },
+    "stripLocalePrefix": true
+  }
+}

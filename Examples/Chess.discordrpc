@@ -1,0 +1,10 @@
+{
+  "version": 1,
+  "name": "Chess",
+  "applicationID": "PASTE_YOUR_DISCORD_APPLICATION_ID_HERE",
+  "source": "static",
+  "activityType": "playing",
+  "statusDisplay": "details",
+  "details": "Studying chess",
+  "state": "Rook and pawn endings"
+}

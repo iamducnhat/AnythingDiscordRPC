@@ -1,0 +1,76 @@
+{
+  "version": 1,
+  "name": "Apple Music (test)",
+  "applicationID": "345229890980937739",
+  "source": "automation",
+  "activityType": "listening",
+  "statusDisplay": "details",
+  "displayName": "Apple Music",
+  "details": "{title}",
+  "state": "{artist}",
+  "largeImageText": "{album}",
+  "includeTrackTimestamps": true,
+  "pauseBehavior": "clear",
+  "automation": {
+    "bundleIdentifier": "com.apple.Music",
+    "fieldContainer": "pTrk",
+    "fields": {
+      "title": {
+        "code": "pnam"
+      },
+      "artist": {
+        "code": "pArt"
+      },
+      "album": {
+        "code": "pAlb"
+      }
+    },
+    "state": {
+      "property": {
+        "code": "pPlS",
+        "context": "application"
+      },
+      "activeValues": [
+        "kPSP",
+        "kPSF",
+        "kPSR"
+      ],
+      "idleValues": [
+        "kPSS"
+      ]
+    },
+    "duration": {
+      "code": "pDur"
+    },
+    "position": {
+      "code": "pPos",
+      "context": "application"
+    }
+  },
+  "artworkLookup": {
+    "endpoint": "https://itunes.apple.com/search",
+    "parameters": {
+      "term": "{title} {artist}",
+      "country": "{region}",
+      "media": "music",
+      "entity": "song",
+      "limit": "30"
+    },
+    "resultsKey": "results",
+    "matches": {
+      "trackName": "title",
+      "artistName": "artist",
+      "collectionName": "album"
+    },
+    "imageKey": "artworkUrl100",
+    "imageSize": 1024,
+    "linkKey": "trackViewUrl",
+    "artistLinkKey": "artistViewUrl",
+    "artworkLinkKey": "collectionViewUrl",
+    "imageHostSuffix": "mzstatic.com",
+    "linkHostSuffix": "apple.com",
+    "artistLinkHostSuffix": "apple.com",
+    "artworkLinkHostSuffix": "apple.com",
+    "buttonLabel": "Open in Apple Music"
+  }
+}

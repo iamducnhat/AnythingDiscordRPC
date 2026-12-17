@@ -1,0 +1,10 @@
+{
+  "version": 1,
+  "name": "Studio",
+  "applicationID": "PASTE_YOUR_DISCORD_APPLICATION_ID_HERE",
+  "source": "static",
+  "activityType": "playing",
+  "statusDisplay": "details",
+  "details": "Drawing a village in code",
+  "state": "Adding lights to the windows"
+}
