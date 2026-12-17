@@ -2,47 +2,35 @@
 
 [English](README.md) · **Tiếng Việt**
 
-Từ thanh menu trên Mac, bạn có thể chọn nội dung bạn bè thấy trên hồ sơ Discord. Mỗi tệp `.discordrpc` là một thẻ Rich Presence. Bạn tự viết nội dung hoặc để thẻ cập nhật theo ứng dụng đang dùng.
+Bạn chọn nội dung hiển thị trên hồ sơ Discord ngay từ thanh menu của Mac. Lần đầu mở AnythingDiscordRPC, danh sách gói trống và ứng dụng chưa chia sẻ gì. Bạn nhập một tệp `.discordrpc` để tạo thẻ rồi tự bật **Share on Discord** khi muốn bạn bè nhìn thấy.
 
 <picture>
   <source media="(max-width: 600px)" srcset="./Documentation/presence-stack.svg">
-  <img src="./Documentation/presence.svg" width="100%" alt="Hai thẻ Discord dùng dữ liệu mẫu. Codex hiện tên mô hình và số token. Chess.com hiện thế cờ trên bàn cờ xanh.">
+  <img src="./Documentation/presence.svg" width="100%" alt="Cửa sổ RPC Packages trống lúc mới mở. Sau khi nhập Studio và bật chia sẻ, Discord có thể hiện hai dòng bạn đã viết.">
 </picture>
 
-*Minh họa hai gói [Codex](Integrations/CodexPresence/README.md) và [Chess.com trên Discord](Documentation/Notes.vi.md#gói-chesscom).*
+*Lần mở đầu tiên và thẻ mẫu tạo từ [Studio](Examples/Studio.discordrpc).*
 
-## Chess.com trên Discord
+## Tạo thẻ đầu tiên
 
-[Tải cho Safari](https://github.com/iamducnhat/AnythingDiscordRPC/releases/download/chess-com-v1.0.0/Chess.com-Safari.discordrpc) · [Tải cho Chrome](https://github.com/iamducnhat/AnythingDiscordRPC/releases/download/chess-com-v1.0.0/Chess.com-Chrome.discordrpc) · [Cách hiện bàn cờ](Documentation/Notes.vi.md#gói-chesscom)
+1. Trên máy Mac chạy macOS 14 trở lên, [dựng ứng dụng](#dựng-ứng-dụng) rồi mở Discord bản desktop.
+2. Tải tệp gốc của [Studio](Examples/Studio.discordrpc) và mở bằng trình soạn thảo văn bản. Thay `PASTE_YOUR_DISCORD_APPLICATION_ID_HERE` bằng **Application ID** dạng số của bạn từ [Discord Developer Portal](https://discord.com/developers/applications). Giữ dấu ngoặc kép. Đừng điền bot token hay client secret.
+3. Viết hai dòng bạn muốn chia sẻ vào `details` và `state` rồi lưu tệp với đuôi `.discordrpc`.
+4. Mở tệp trong Finder hoặc chọn **Manage RPC… → Import RPC Package…** trên thanh menu. Chọn **Studio** rồi bật **Share on Discord**.
 
-Khi bạn chọn tab đang chơi hoặc phân tích một ván cờ, bạn bè sẽ thấy **Playing Chess.com**. Trên Safari, tiện ích **RPC Board Reader** có thể cập nhật ảnh theo từng nước đi. Trên Chrome, ảnh chỉ thay đổi khi thế cờ trong tham số `fen` của đường dẫn thay đổi. Nếu không đọc được thế cờ, thẻ chỉ hiện tên Chess.com.
+Để đổi nội dung, sửa tệp, nhập lại và chọn **Replace**. Nếu muốn xem lại trước khi bạn bè thấy thay đổi, hãy tắt chia sẻ trước. Dùng **Export RPC Package…** để lưu một bản sao kèm các lựa chọn hiện tại.
 
-Đường dẫn ảnh [ChessVG](https://chessvg.com/board-image-api) chứa vị trí các quân. Đường dẫn trang và mã ván đấu được giữ trên máy bạn.
+## Ứng dụng lưu những gì?
 
-## Bắt đầu chia sẻ
+Gói vừa nhập chưa chia sẻ gì. Khi bạn bật một gói, lần sau mở lại ứng dụng sẽ tiếp tục chia sẻ gói đó. Chọn **Stop All Sharing** để tắt tất cả. Nếu hai gói dùng chung Application ID, bật gói này sẽ tắt gói kia. Discord quyết định số thẻ hiển thị.
 
-1. Trên máy Mac chạy macOS 14 trở lên, [dựng AnythingDiscordRPC](#dựng-ứng-dụng) rồi mở Discord bản desktop.
-2. Mở tệp `.discordrpc` trong Finder hoặc chọn **Manage RPC… → Import RPC Package…** trên thanh menu. Kiểm tra nguồn dữ liệu trước khi nhập gói. macOS có thể hỏi quyền Automation.
-3. Chọn gói rồi bật **Share on Discord**. Nếu dùng Safari, chọn **Chess.com**. Nếu dùng Chrome, chọn **Chess.com (Chrome)**.
-4. Khi muốn dừng, tắt công tắc của gói hoặc chọn **Stop All Sharing**. Nếu bạn thoát ứng dụng khi còn gói đang bật, lần mở sau ứng dụng sẽ tiếp tục chia sẻ.
+Mỗi bundle ID có thư viện riêng tại `~/Library/Application Support/AnythingDiscordRPC/Libraries/<bundle-id>/Profiles.json`. Tệp `Profiles.json` dùng chung của các bản cũ vẫn nằm nguyên chỗ cũ. Muốn dùng lại gói nào, bạn nhập tệp `.discordrpc` tương ứng rồi chọn có chia sẻ hay không.
 
-Hai gói Chess.com dùng chung một Application ID nên bật gói này sẽ tắt gói kia. Các gói có ID khác nhau có thể chạy cùng lúc. Discord quyết định số thẻ hiển thị.
+## Các ví dụ tùy chọn
 
-## Các gói khác
+[Các tệp mẫu](Examples/) chỉ nằm trong kho mã nguồn. Ứng dụng không cài sẵn gói nào. Bạn có thể [tự viết gói](Documentation/Notes.vi.md) hoặc xem cách một gói đọc dữ liệu từ ứng dụng khác. Trước khi nhập, hãy kiểm tra nguồn dữ liệu và địa chỉ HTTPS mà gói sử dụng. macOS có thể hỏi quyền Automation.
 
-- [Codex](Examples/Codex.discordrpc) đọc nhật ký phiên trên máy. Thẻ có thể hiện hoạt động, tên mô hình, số token và thời gian đã trôi qua. Nội dung trò chuyện, kết quả công cụ, đường dẫn và tên dự án được giữ trên máy. [Cách tính số token](Documentation/Notes.vi.md#gói-codex)
-- [Apple Music](Examples/Apple%20Music.discordrpc) hiện tên bài, nghệ sĩ và tiến độ. Gói tra bìa đĩa và liên kết trong danh mục của Apple. Chọn **Song title** hoặc **Artist name** cho dòng trạng thái ngắn.
-- [Studio](Examples/Studio.discordrpc) và [Chess](Examples/Chess.discordrpc) chỉ hiện hai dòng có sẵn. Gói Chess luôn ghi “Studying chess” và “Rook and pawn endings”. Để theo dõi tab trình duyệt, chọn [gói Chess.com](#chesscom-trên-discord).
-
-Để thử chuyển giữa hai thẻ cố định, tải tệp gốc của Studio và Chess. Trong cả hai tệp, thay `PASTE_YOUR_DISCORD_APPLICATION_ID_HERE` bằng cùng một **Application ID** dạng số từ [Discord Developer Portal](https://discord.com/developers/applications). Giữ dấu ngoặc kép. Đừng điền bot token hay client secret. Bật Studio rồi bật Chess để đổi thẻ.
-
-Bạn có thể sửa `details` và `state`, nhập lại tệp rồi chọn **Replace**. Dùng **Export RPC Package…** để mang gói cùng các lựa chọn hiện tại sang máy khác.
-
-## Quyền riêng tư
-
-Ứng dụng lưu các gói ở `~/Library/Application Support/AnythingDiscordRPC/Profiles.json` và gửi trạng thái qua IPC tới Discord trên máy. Bạn chọn người có thể xem trong [cài đặt quyền riêng tư của Discord](https://support.discord.com/hc/en-us/articles/7931156448919-Activity-Sharing-on-Discord-FAQ).
-
-Nếu đang dùng bản khác, hãy tắt chia sẻ và thoát bản đó trước khi mở bản này. Cả hai bản dùng chung tệp cấu hình.
+AnythingDiscordRPC gửi trạng thái qua IPC tới Discord trên máy. Bạn chọn người có thể xem trong [cài đặt quyền riêng tư của Discord](https://support.discord.com/hc/en-us/articles/7931156448919-Activity-Sharing-on-Discord-FAQ).
 
 ## Dựng ứng dụng
 
@@ -55,8 +43,8 @@ xcodebuild -project AnythingDiscordRPC.xcodeproj \
   -scheme AnythingDiscordRPC -destination 'platform=macOS' test
 ```
 
-Bản dựng mặc định dùng chữ ký ad hoc. Để dùng tiện ích Safari, đặt `RPC_BUNDLE_IDENTIFIER` riêng và ký ứng dụng cùng tiện ích bằng một Apple team. Cả hai cần dùng chung [App Group](https://developer.apple.com/documentation/bundleresources/entitlements/com.apple.security.application-groups) khớp với `RPC_APP_GROUP_IDENTIFIER`. Sau đó [bật tiện ích trong Safari](Documentation/Notes.vi.md#gói-chesscom).
+Bản dựng mặc định dùng chữ ký ad hoc. Nếu bạn muốn dùng tiện ích Safari, xem [cách ký và cấp quyền](Documentation/Notes.vi.md#gói-chesscom).
 
 Giữ cấu hình **Testing** của scheme khi kiểm thử để ứng dụng không bật lại các gói đã lưu. Nếu sửa [project.yml](project.yml), chạy `xcodegen generate` để cập nhật dự án Xcode.
 
-[Định dạng gói và ghi chú kỹ thuật](Documentation/Notes.vi.md) · [Tích hợp Codex](Integrations/CodexPresence/README.md) · [Các gói mẫu](Examples/)
+[Định dạng gói và ghi chú kỹ thuật](Documentation/Notes.vi.md) · [Các ví dụ](Examples/)

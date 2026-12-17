@@ -4,6 +4,49 @@ import XCTest
 final class PresenceProfileTests: XCTestCase {
     private let applicationID = "123456789012345678"
 
+    func testFirstLaunchIgnoresEnabledPackagesFromAnOlderBuild() throws {
+        let files = FileManager.default
+        let root = files.temporaryDirectory.appending(path: UUID().uuidString, directoryHint: .isDirectory)
+        try files.createDirectory(at: root, withIntermediateDirectories: true)
+        defer { try? files.removeItem(at: root) }
+        var old = ProfileLibrary()
+        let saved = PresenceConfiguration(name: "Studio", applicationID: applicationID, source: .static)
+        old.saveProfile(saved)
+        old.setSharing(true, profile: saved)
+        let legacy = root.appending(path: "Profiles.json")
+        let original = try JSONEncoder().encode(old)
+        try original.write(to: legacy)
+
+        let store = ProfileStore(root: root, bundleID: "test.clean-install")
+        var library = try store.load()
+        XCTAssertTrue(library.profiles.isEmpty)
+        XCTAssertNil(library.selected)
+        XCTAssertTrue(library.activeProfiles.isEmpty)
+        XCTAssertFalse(files.fileExists(atPath: store.libraryURL.path))
+        library.saveProfile(saved)
+        try store.save(library)
+        XCTAssertEqual(try store.load().profiles.map(\.name), ["Studio"])
+        XCTAssertTrue(try store.load().activeProfiles.isEmpty)
+        XCTAssertEqual(try Data(contentsOf: legacy), original)
+    }
+
+    func testOnlyTheSameBundleResumesPreviouslyEnabledPackages() throws {
+        let root = FileManager.default.temporaryDirectory.appending(path: UUID().uuidString, directoryHint: .isDirectory)
+        defer { try? FileManager.default.removeItem(at: root) }
+        let personal = ProfileStore(root: root, bundleID: "test.personal")
+        let other = ProfileStore(root: root, bundleID: "test.public")
+        var library = try personal.load()
+        let profile = PresenceConfiguration(name: "Studio", applicationID: applicationID, source: .static)
+        library.saveProfile(profile)
+        library.setSharing(true, profile: profile)
+        try personal.save(library)
+
+        XCTAssertEqual(try personal.load().activeProfiles.map(\.name), ["Studio"])
+        XCTAssertTrue(try other.load().profiles.isEmpty)
+        XCTAssertTrue(try other.load().activeProfiles.isEmpty)
+        XCTAssertFalse(FileManager.default.fileExists(atPath: other.libraryURL.path))
+    }
+
     func testLegacySharingMigratesAndMultipleProfilesStayEnabledAfterReload() throws {
         let legacyData = Data("""
         {

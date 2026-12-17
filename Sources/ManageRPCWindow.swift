@@ -226,7 +226,7 @@ private struct ManageRPCView: View {
             ContentUnavailableView {
                 Label("Import an RPC Package", systemImage: "square.and.arrow.down")
             } description: {
-                Text("Add a .discordrpc file to set up an activity on Discord.")
+                Text("Import a .discordrpc file, then turn on sharing when you’re ready.")
             } actions: {
                 Button("Import RPC Package…", action: model.actions.onImport)
                     .buttonStyle(.borderedProminent)

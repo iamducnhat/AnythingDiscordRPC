@@ -12,7 +12,7 @@
 
 Với nguồn `automation`, gói khai báo `bundleIdentifier` của ứng dụng và các thuộc tính Apple Events chỉ đọc trong `fields`. Tên trường do gói đặt và dùng trực tiếp trong các mẫu như `{title}`. Gói có thể khai báo một thuộc tính trạng thái cùng `activeValues` và `idleValues`, và các thuộc tính thời lượng và vị trí để dựng tiến độ. `artworkLookup` là phần tùy chọn để tra HTTPS, đối chiếu các trường đã khai báo rồi dùng URL ảnh trong kết quả. Ứng dụng không thực thi mã từ gói.
 
-App lưu bản sao profile trong `~/Library/Application Support/AnythingDiscordRPC/Profiles.json`. Dữ liệu hoạt động đi trực tiếp đến tiến trình Discord cục bộ qua IPC. Discord quản lý hiển thị, phạm vi chia sẻ và lịch sử hoạt động.
+Mỗi bundle ID có một thư viện riêng tại `~/Library/Application Support/AnythingDiscordRPC/Libraries/<bundle-id>/Profiles.json`. Dữ liệu hoạt động đi trực tiếp đến tiến trình Discord cục bộ qua IPC. Discord quản lý hiển thị, phạm vi chia sẻ và lịch sử hoạt động.
 
 ## Gói Apple Music
 
@@ -24,11 +24,11 @@ Khi danh mục có liên kết bài hát, thẻ có nút **Open in Apple Music**
 
 ## Gói Chess.com
 
-[Tải cho Safari](https://github.com/iamducnhat/AnythingDiscordRPC/releases/download/chess-com-v1.0.0/Chess.com-Safari.discordrpc) · [Tải cho Chrome](https://github.com/iamducnhat/AnythingDiscordRPC/releases/download/chess-com-v1.0.0/Chess.com-Chrome.discordrpc) · [English setup guide](Chess.com.md)
+Đây là hai ví dụ tùy chọn trong kho mã nguồn. Bạn chỉ cần tải tệp gốc của trình duyệt mình dùng. [Hướng dẫn tiếng Anh](Chess.com.md)
 
 Mở Discord và AnythingDiscordRPC. Chọn **Manage RPC… → Import RPC Package…** rồi nhập tệp của trình duyệt bạn dùng. Chọn **Chess.com** cho [Safari](../Examples/Chess.com.discordrpc) hoặc **Chess.com (Chrome)** cho [Chrome](../Examples/Chess.com%20-%20Chrome.discordrpc), rồi bật **Share on Discord**. Cả hai gói đã có sẵn Application ID. Khi macOS hỏi quyền Automation, cho phép ứng dụng đọc tab đang chọn của trình duyệt.
 
-Trên Safari, để ảnh cập nhật theo nước đi, hãy [ký ứng dụng và tiện ích](../README.vi.md#dựng-ứng-dụng) bằng cùng một Apple team và dùng chung App Group. Trong **Manage RPC…**, chọn **Chess.com** rồi bấm **Safari Extension Settings…** ở mục **Live board**. Bật **RPC Board Reader** và cho phép đọc `chess.com`. Giữ bàn cờ trong tầm nhìn ở tab đang chọn.
+Trên Safari, để ảnh cập nhật theo nước đi, hãy đặt `RPC_BUNDLE_IDENTIFIER` riêng, ký ứng dụng và tiện ích bằng cùng một Apple team, rồi cấp cho cả hai [App Group](https://developer.apple.com/documentation/bundleresources/entitlements/com.apple.security.application-groups) khớp với `RPC_APP_GROUP_IDENTIFIER`. Trong **Manage RPC…**, chọn **Chess.com** rồi bấm **Safari Extension Settings…** ở mục **Live board**. Bật **RPC Board Reader** và cho phép đọc `chess.com`. Giữ bàn cờ trong tầm nhìn ở tab đang chọn.
 
 Tiện ích lưu mã băm của đường dẫn, vị trí các quân và thời điểm đọc ở vùng lưu trữ chung trên máy. Ứng dụng chỉ nhận dữ liệu khớp với trang đang mở và còn mới trong vòng 12 giây. Tiện ích bỏ qua tab duyệt riêng tư. Quyền Automation vẫn cho phép ứng dụng đọc đường dẫn của tab, nên hãy tắt chia sẻ nếu bạn muốn giữ kín hoạt động.
 

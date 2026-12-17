@@ -2,7 +2,7 @@
 
 [Back to AnythingDiscordRPC](../README.md) · [Định dạng gói bằng tiếng Việt](../Documentation/Notes.vi.md)
 
-To share a game, use [Chess.com for Safari](Chess.com.discordrpc) or [Chess.com for Chrome](Chess.com%20-%20Chrome.discordrpc). Both files include an application ID. The [setup guide](../Documentation/Chess.com.md) covers the board image and browser permissions.
+AnythingDiscordRPC starts empty. None of these files are installed with the app. Open a file here and download its raw contents to try it.
 
 ## Write a card
 

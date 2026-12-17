@@ -122,8 +122,16 @@ struct ProfileStore {
         folder.appending(path: "Inputs", directoryHint: .isDirectory)
     }
 
-    var libraryURL: URL {
-        Self.folder.appending(path: "Profiles.json", directoryHint: .notDirectory)
+    let libraryURL: URL
+
+    // A new build must never inherit enabled packages from a different app.
+    // Older builds wrote directly to the shared root. Leave that file alone.
+    init(root: URL = ProfileStore.folder, bundleID: String? = Bundle.main.bundleIdentifier) {
+        let id = bundleID.flatMap { $0.isEmpty ? nil : $0 } ?? "com.example.AnythingDiscordRPC"
+        libraryURL = root
+            .appending(path: "Libraries", directoryHint: .isDirectory)
+            .appending(component: id, directoryHint: .isDirectory)
+            .appending(path: "Profiles.json", directoryHint: .notDirectory)
     }
 
     func load() throws -> ProfileLibrary {
@@ -132,7 +140,7 @@ struct ProfileStore {
     }
 
     func save(_ library: ProfileLibrary) throws {
-        try FileManager.default.createDirectory(at: Self.folder, withIntermediateDirectories: true)
+        try FileManager.default.createDirectory(at: libraryURL.deletingLastPathComponent(), withIntermediateDirectories: true)
         let encoder = JSONEncoder()
         encoder.outputFormatting = [.prettyPrinted, .sortedKeys, .withoutEscapingSlashes]
         try encoder.encode(library).write(to: libraryURL, options: .atomic)

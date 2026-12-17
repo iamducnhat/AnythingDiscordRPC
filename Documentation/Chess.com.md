@@ -1,17 +1,19 @@
-# Chess.com on Discord
+# Optional example for Chess.com
 
-[AnythingDiscordRPC](../README.md) · [Tiếng Việt](Notes.vi.md#gói-chesscom) · [Download both packages](https://github.com/iamducnhat/AnythingDiscordRPC/releases/download/chess-com-v1.0.0/Chess.com-for-Discord.zip)
+[AnythingDiscordRPC](../README.md) · [Tiếng Việt](Notes.vi.md#gói-chesscom)
+
+These files are examples in the repository. The app starts empty. To try one, open its source below and download the raw file.
 
 Open a game or an analysis board on Chess.com. Your friends can see **Playing Chess.com** on your Discord profile. When the app has a position, it adds a picture of the board.
 
-| Browser | Download | Where the picture comes from |
+| Browser | Example file | Where the picture comes from |
 | --- | --- | --- |
-| Safari | [Chess.com-Safari.discordrpc](https://github.com/iamducnhat/AnythingDiscordRPC/releases/download/chess-com-v1.0.0/Chess.com-Safari.discordrpc) | The optional **RPC Board Reader** can follow the pieces on the page. Otherwise, the app checks the tab’s URL for a position. |
-| Chrome | [Chess.com-Chrome.discordrpc](https://github.com/iamducnhat/AnythingDiscordRPC/releases/download/chess-com-v1.0.0/Chess.com-Chrome.discordrpc) | The app reads the `fen` parameter in the URL. If you move a piece and the URL stays the same, the picture stays the same too. |
+| Safari | [Chess.com.discordrpc](../Examples/Chess.com.discordrpc) | The optional **RPC Board Reader** can follow the pieces on the page. Otherwise, the app checks the tab’s URL for a position. |
+| Chrome | [Chess.com - Chrome.discordrpc](../Examples/Chess.com%20-%20Chrome.discordrpc) | The app reads the `fen` parameter in the URL. If you move a piece and the URL stays the same, the picture stays the same too. |
 
 ## Set it up
 
-You’ll need a Mac running macOS 14 or later, the Discord desktop app and [AnythingDiscordRPC](../README.md#build-on-a-mac). The downloads contain settings for AnythingDiscordRPC. Both packages already have an application ID.
+You’ll need a Mac running macOS 14 or later, the Discord desktop app and [AnythingDiscordRPC](../README.md#build-on-a-mac). Both packages already have an application ID.
 
 1. Open Discord and AnythingDiscordRPC. In the Mac menu bar, choose **Manage RPC… → Import RPC Package…** and select the file for your browser.
 2. Select **Chess.com** for Safari or **Chess.com (Chrome)** for Chrome. Turn on **Share on Discord**. Allow [Automation](https://support.apple.com/guide/mac-help/allow-apps-to-automate-and-control-other-apps-mchl108e1718/mac) if macOS asks to read the browser.
@@ -21,7 +23,7 @@ You can import both files. They share an application ID, so turning one on switc
 
 ## Follow the board in Safari
 
-[Sign the app and the extension](../README.md#build-on-a-mac) with the same Apple team and App Group. In **Manage RPC…**, select **Chess.com** and choose **Safari Extension Settings…** under **Live board**. Enable **RPC Board Reader** and allow it on `chess.com`. Keep the board visible in the selected tab.
+Set a unique `RPC_BUNDLE_IDENTIFIER`. Sign the app and extension with the same Apple team. Give both targets the same [App Group](https://developer.apple.com/documentation/bundleresources/entitlements/com.apple.security.application-groups) matching `RPC_APP_GROUP_IDENTIFIER`. In **Manage RPC…**, select **Chess.com** and choose **Safari Extension Settings…** under **Live board**. Enable **RPC Board Reader** and allow it on `chess.com`. Keep the board visible in the selected tab.
 
 The reader skips private tabs. It stores a hash of the page URL, the piece placement and a timestamp in the shared App Group. The app uses a snapshot only if the page matches and the snapshot is at most 12 seconds old. The separate Automation permission still lets the app check the selected URL. Turn sharing off before browsing if you want to keep an activity private.
 
